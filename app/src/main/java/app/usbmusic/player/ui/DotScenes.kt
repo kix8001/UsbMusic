@@ -895,22 +895,14 @@ internal class DotState {
     private var capText: String? = null
     private var capW = 0
     private var capBits = BooleanArray(0)
-    private var autoIndex = 0
-    private var autoCaption: String? = null
     private val pts = Array(DotColors.size) { FloatArray(DW * DH * 2) }
     private val counts = IntArray(DotColors.size)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
 
-    /** index が -1 のときは「おまかせ」：曲が変わるたびに次のシーンへ */
     fun render(scope: DrawScope, index: Int, bands16: FloatArray, dt: Float, caption: String, time: String) {
         t += dt
         audio.update(bands16, dt)
-        val sceneIndex = if (index >= 0) index else {
-            if (autoCaption == null) autoCaption = caption
-            else if (caption != autoCaption) { autoCaption = caption; autoIndex = (autoIndex + 1) % scenes.size }
-            autoIndex
-        }
-        val scene = scenes[sceneIndex]
+        val scene = scenes[index.coerceIn(0, scenes.size - 1)]
         buf.clear()
         buf.clip(9, 55)
         scene.draw(buf, audio, t, dt)

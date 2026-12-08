@@ -60,7 +60,6 @@ enum class VisStyle(val id: String, val label: String, val desc: String) {
     LIGHTS("lights", "イルミネーション", "色が流れる電球が音に合わせて点灯します"),
     RIPPLE("ripple", "波紋", "しずくが落ちて波紋が広がり、重なって消えていきます"),
     RIPPLE_TOP("ripple_top", "カラー波紋", "真上から見た水面に、色とりどりの波紋が広がります"),
-    DOT_AUTO("dot_auto", "ドット絵 おまかせ", "曲が変わるたびに、8つのドット絵が順番に切り替わります"),
     DOT_CLUB("dot_club", "ドット絵 クラブ", "2台のターンテーブルとミキサー。拍でクロスフェーダーと音符"),
     DOT_DRIVE("dot_drive", "ドット絵 ナイトドライブ", "夜の高速道路を走る車。音量で速さ、拍でブレーキランプ"),
     DOT_SPEAKER("dot_speaker", "ドット絵 スピーカー", "低音でウーファーが動き、拍で音の輪が広がります"),
@@ -283,7 +282,6 @@ fun Visualizer(
                 VisStyle.WAVE -> drawWave(meter)
                 VisStyle.CIRCLE -> drawCircleVis(meter, t)
                 VisStyle.LIGHTS -> drawLights(meter, t)
-                VisStyle.DOT_AUTO -> meter.drawDot(this, -1, currentCaption, currentTime())
                 VisStyle.DOT_CLUB -> meter.drawDot(this, 0, currentCaption, currentTime())
                 VisStyle.DOT_DRIVE -> meter.drawDot(this, 1, currentCaption, currentTime())
                 VisStyle.DOT_SPEAKER -> meter.drawDot(this, 2, currentCaption, currentTime())
